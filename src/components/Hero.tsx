@@ -1,10 +1,16 @@
 import { Button } from "@/components/ui/button";
 import { Phone, Mail } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-20 bg-gradient-to-br from-background via-muted/20 to-primary/5">
-      <div className="container mx-auto px-4">
+    <section id="hero" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/90 to-background/80" />
+      <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
           <div className="inline-block mb-6 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
             <span className="text-primary font-semibold">Mais de 25 anos de experiência</span>
