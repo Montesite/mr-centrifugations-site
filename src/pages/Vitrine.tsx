@@ -33,6 +33,10 @@ const Vitrine = () => {
           title="Demonstração de Vitrine"
         />
       </main>
+
+      {/* Rodapé MonteSite - Atualização Automática */}
+      <div id="montesite-footer-badge"></div>
+      <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
     </div>
   );
 };
