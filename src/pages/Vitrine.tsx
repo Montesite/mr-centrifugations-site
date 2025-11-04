@@ -18,7 +18,7 @@ const Vitrine = () => {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="h-screen overflow-hidden">
       <Header />
       
       <main className="w-full" style={{ marginTop: '80px' }}>
