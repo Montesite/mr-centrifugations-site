@@ -1,0 +1,40 @@
+import { useEffect, useState } from "react";
+import Header from "@/components/Header";
+
+const Vitrine = () => {
+  const [iframeHeight, setIframeHeight] = useState(0);
+
+  useEffect(() => {
+    const calculateHeight = () => {
+      // Header: 80px, Badge inferior: 63px
+      const height = window.innerHeight - 80 - 63;
+      setIframeHeight(height);
+    };
+
+    calculateHeight();
+    window.addEventListener('resize', calculateHeight);
+
+    return () => window.removeEventListener('resize', calculateHeight);
+  }, []);
+
+  return (
+    <div className="min-h-screen overflow-hidden">
+      <Header />
+      
+      <main className="w-full" style={{ marginTop: '80px' }}>
+        <iframe 
+          src="https://amcentrifugas.egestor.com.br/vitrine/" 
+          style={{ 
+            width: '100%', 
+            height: `${iframeHeight}px`, 
+            border: 'none',
+            display: 'block'
+          }}
+          title="Demonstração de Vitrine"
+        />
+      </main>
+    </div>
+  );
+};
+
+export default Vitrine;
