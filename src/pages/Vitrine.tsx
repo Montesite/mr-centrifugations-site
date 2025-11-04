@@ -17,6 +17,20 @@ const Vitrine = () => {
     return () => window.removeEventListener('resize', calculateHeight);
   }, []);
 
+  useEffect(() => {
+    // Carregar o script do badge MonteSite
+    const script = document.createElement('script');
+    script.src = 'https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe';
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
+
   return (
     <div className="h-screen overflow-hidden">
       <Header />
@@ -35,8 +49,7 @@ const Vitrine = () => {
       </main>
 
       {/* Rodapé MonteSite - Atualização Automática */}
-      <div id="montesite-footer-badge"></div>
-      <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+      <div id="montesite-footer-badge" className="h-[63px]"></div>
     </div>
   );
 };
