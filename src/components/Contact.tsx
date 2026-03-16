@@ -83,7 +83,7 @@ const Contact = () => {
             className="group bg-white text-primary hover:bg-white/90"
             asChild
           >
-            <a href="https://wa.me/5511956606930">
+            <a href="https://wa.me/5511917031603">
               <Phone className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />
               Falar com especialista
             </a>
